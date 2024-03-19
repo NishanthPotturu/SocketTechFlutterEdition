@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 class NewUserFragment extends StatefulWidget {
+  const NewUserFragment({super.key});
+
   @override
   _NewUserFragmentState createState() => _NewUserFragmentState();
 }
@@ -16,7 +18,7 @@ class _NewUserFragmentState extends State<NewUserFragment> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('New User'),
+        title: const Text('New User'),
       ),
       body: Center(
         child: Padding(
@@ -28,8 +30,8 @@ class _NewUserFragmentState extends State<NewUserFragment> {
                 padding: const EdgeInsets.only(bottom: 10),
                 child: TextField(
                   controller: emailController,
-                  style: TextStyle(color: Colors.white), // Set text color to white
-                  decoration: InputDecoration(
+                  style: const TextStyle(color: Colors.white), // Set text color to white
+                  decoration: const InputDecoration(
                     hintText: 'Enter Email',
                     hintStyle: TextStyle(color: Colors.white70), // Set hint text color to a lighter shade of white
                   ),
@@ -39,8 +41,8 @@ class _NewUserFragmentState extends State<NewUserFragment> {
                 padding: const EdgeInsets.only(bottom: 10),
                 child: TextField(
                   controller: passwordController,
-                  style: TextStyle(color: Colors.white), // Set text color to white
-                  decoration: InputDecoration(
+                  style: const TextStyle(color: Colors.white), // Set text color to white
+                  decoration: const InputDecoration(
                     hintText: 'Enter Password (Must Contain Uppercase and Number)',
                     hintStyle: TextStyle(color: Colors.white70), // Set hint text color to a lighter shade of white
                   ),
@@ -50,14 +52,14 @@ class _NewUserFragmentState extends State<NewUserFragment> {
                 padding: const EdgeInsets.only(bottom: 10),
                 child: TextField(
                   controller: confirmPasswordController,
-                  style: TextStyle(color: Colors.white), // Set text color to white
-                  decoration: InputDecoration(
+                  style: const TextStyle(color: Colors.white), // Set text color to white
+                  decoration: const InputDecoration(
                     hintText: 'Confirm Password (Must Match Previous Box)',
                     hintStyle: TextStyle(color: Colors.white70), // Set hint text color to a lighter shade of white
                   ),
                 ),
               ),
-              SizedBox(height: 20),
+              const SizedBox(height: 20),
               ElevatedButton(
                 onPressed: () {
                   // Handle submit logic
@@ -92,7 +94,7 @@ class _NewUserFragmentState extends State<NewUserFragment> {
                     );
                   }
                 },
-                child: Text('Submit'),
+                child: const Text('Submit'),
               ),
             ],
           ),
