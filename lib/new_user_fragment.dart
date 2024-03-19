@@ -1,6 +1,9 @@
+//register new users
 import 'package:flutter/material.dart';
 
 class NewUserFragment extends StatefulWidget {
+  const NewUserFragment({super.key});
+
   @override
   _NewUserFragmentState createState() => _NewUserFragmentState();
 }
@@ -16,7 +19,7 @@ class _NewUserFragmentState extends State<NewUserFragment> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('New User'),
+        title: const Text('New User'),
       ),
       body: Center(
         child: Padding(
@@ -28,10 +31,10 @@ class _NewUserFragmentState extends State<NewUserFragment> {
                 padding: const EdgeInsets.only(bottom: 10),
                 child: TextField(
                   controller: emailController,
-                  style: TextStyle(color: Colors.white), // Set text color to white
-                  decoration: InputDecoration(
+                  style: const TextStyle(color: Colors.white), // Set text color to white
+                  decoration: const InputDecoration(
                     hintText: 'Enter Email',
-                    hintStyle: TextStyle(color: Colors.white70), // Set hint text color to a lighter shade of white
+                    hintStyle: TextStyle(color: Colors.white70),
                   ),
                 ),
               ),
@@ -39,10 +42,10 @@ class _NewUserFragmentState extends State<NewUserFragment> {
                 padding: const EdgeInsets.only(bottom: 10),
                 child: TextField(
                   controller: passwordController,
-                  style: TextStyle(color: Colors.white), // Set text color to white
-                  decoration: InputDecoration(
+                  style: const TextStyle(color: Colors.white), // Set text color to white
+                  decoration: const InputDecoration(
                     hintText: 'Enter Password (Must Contain Uppercase and Number)',
-                    hintStyle: TextStyle(color: Colors.white70), // Set hint text color to a lighter shade of white
+                    hintStyle: TextStyle(color: Colors.white70),
                   ),
                 ),
               ),
@@ -50,34 +53,33 @@ class _NewUserFragmentState extends State<NewUserFragment> {
                 padding: const EdgeInsets.only(bottom: 10),
                 child: TextField(
                   controller: confirmPasswordController,
-                  style: TextStyle(color: Colors.white), // Set text color to white
-                  decoration: InputDecoration(
+                  style: const TextStyle(color: Colors.white), // Set text color to white
+                  decoration: const InputDecoration(
                     hintText: 'Confirm Password (Must Match Previous Box)',
-                    hintStyle: TextStyle(color: Colors.white70), // Set hint text color to a lighter shade of white
+                    hintStyle: TextStyle(color: Colors.white70),
                   ),
                 ),
               ),
-              SizedBox(height: 20),
+              const SizedBox(height: 20),
               ElevatedButton(
                 onPressed: () {
-                  // Handle submit logic
-                  String email = emailController.text.trim();
-                  String password = passwordController.text.trim();
+                  //Logic for after button is clicked
+                  String emailUser = emailController.text.trim();
+                  String enteredPW = passwordController.text.trim();
                   String confirmPassword = confirmPasswordController.text.trim();
 
-                  // Check if password contains uppercase and number
-                  bool hasUppercase = password.contains(RegExp(r'[A-Z]'));
-                  bool hasNumber = password.contains(RegExp(r'[0-9]'));
+                  // check for uppercase letter and number
+                  bool hasUppercase = enteredPW.contains(RegExp(r'[A-Z]'));
+                  bool hasNumber = enteredPW.contains(RegExp(r'[0-9]'));
                   isPasswordValid = hasUppercase && hasNumber;
 
-                  // Check if confirm password matches password
-                  bool passwordsMatch = password == confirmPassword;
+                  // check if passwords match
+                  bool passwordsMatch = (enteredPW == confirmPassword);
 
                   if (isPasswordValid && passwordsMatch) {
-                    // If all conditions are met, add information to text file
-                    // For now, print the information
-                    print('Email: $email');
-                    print('Password: $password');
+                    // Will handle this later, this is just testing for correctness - will add to db later
+                    print('Email: $emailUser');
+                    print('Password: $enteredPW');
                   } else {
                     // If conditions are not met, show error snackbar
                     ScaffoldMessenger.of(context).showSnackBar(
@@ -92,7 +94,7 @@ class _NewUserFragmentState extends State<NewUserFragment> {
                     );
                   }
                 },
-                child: Text('Submit'),
+                child: const Text('Submit'),
               ),
             ],
           ),

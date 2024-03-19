@@ -7,15 +7,16 @@ class LoginFragment extends StatelessWidget {
   final TextEditingController usernameController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
 
-  // Define the correct credentials
   static const String correctUsername = 'user';
   static const String correctPassword = 'pass';
+
+  LoginFragment({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Login'),
+        title: const Text('Login'),
       ),
       body: Center(
         child: Padding(
@@ -30,19 +31,19 @@ class LoginFragment extends StatelessWidget {
               ),
               TextField(
                 controller: usernameController,
-                style: TextStyle(color: Colors.white), // Set text color to white
-                decoration: InputDecoration(
+                style: const TextStyle(color: Colors.white), // Set text color to white
+                decoration: const InputDecoration(
                   hintText: 'Username',
-                  hintStyle: TextStyle(color: Colors.white70), // Set hint text color to a lighter shade of white
+                  hintStyle: TextStyle(color: Colors.white70),
                 ),
               ),
               TextField(
                 controller: passwordController,
-                style: TextStyle(color: Colors.white), // Set text color to white
+                style: const TextStyle(color: Colors.white), // Set text color to white
                 obscureText: true,
-                decoration: InputDecoration(
+                decoration: const InputDecoration(
                   hintText: 'Password',
-                  hintStyle: TextStyle(color: Colors.white70), // Set hint text color to a lighter shade of white
+                  hintStyle: TextStyle(color: Colors.white70),
                 ),
               ),
               ElevatedButton(
@@ -51,52 +52,52 @@ class LoginFragment extends StatelessWidget {
                   String enteredUsername = usernameController.text.trim();
                   String enteredPassword = passwordController.text.trim();
 
-                  // Check if entered credentials match the correct ones
+                  // Check correctness of username (change correctUsername and pw to access api later)
                   if (enteredUsername == correctUsername && enteredPassword == correctPassword) {
-                    // Navigate to the PlugHubFragment if credentials are correct
+                    // push to plughub if pass
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => PlugHubFragment()),
+                      MaterialPageRoute(builder: (context) => const PlugHubFragment()),
                     );
                   } else {
-                    // Display error message if credentials are incorrect
+                    // show error if error
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
+                      const SnackBar(
                         content: Text('Incorrect username or password'),
                         backgroundColor: Colors.red,
                       ),
                     );
                   }
                 },
-                child: Text('Login'),
+                child: const Text('Login'),
               ),
-              SizedBox(height: 10), // Add space between login button and new user/forgot password buttons
+              const SizedBox(height: 10),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   TextButton(
                     onPressed: () {
-                      // Navigate to the NewUserFragment
+                      // Push to New User if clicked
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => NewUserFragment()),
+                        MaterialPageRoute(builder: (context) => const NewUserFragment()),
                       );
                     },
-                    child: Text(
+                    child: const Text(
                       'New User?',
                       style: TextStyle(color: Colors.white),
                     ),
                   ),
-                  SizedBox(width: 20), // Add space between buttons
+                  const SizedBox(width: 20),
                   TextButton(
                     onPressed: () {
-                      // Navigate to the ForgotPwFragment
+                      // Push to ForgotPW if clicked
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => ForgotPwFragment()),
+                        MaterialPageRoute(builder: (context) => const ForgotPwFragment()),
                       );
                     },
-                    child: Text(
+                    child: const Text(
                       'Forgot Password?',
                       style: TextStyle(color: Colors.white),
                     ),
