@@ -9,10 +9,14 @@ class Device {
 //child class of device
 class Plug extends Device {
   bool isOn;
+  bool timerOn;
+  int? timeStart;
+  int? timeEnd;
 
   Plug({
     required String idNum,
     required String deviceName,
     required this.isOn,
+    required this.timerOn,
   }) : super(idNum: idNum, deviceName: deviceName);
 }
