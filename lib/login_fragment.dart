@@ -34,7 +34,7 @@ class LoginFragment extends StatelessWidget {
                 style: const TextStyle(color: Colors.white), // Set text color to white
                 decoration: const InputDecoration(
                   hintText: 'Username',
-                  hintStyle: TextStyle(color: Colors.white70),
+                  hintStyle: TextStyle(color: Colors.white60),
                 ),
               ),
               TextField(
@@ -43,7 +43,7 @@ class LoginFragment extends StatelessWidget {
                 obscureText: true,
                 decoration: const InputDecoration(
                   hintText: 'Password',
-                  hintStyle: TextStyle(color: Colors.white70),
+                  hintStyle: TextStyle(color: Colors.white60),
                 ),
               ),
               ElevatedButton(
