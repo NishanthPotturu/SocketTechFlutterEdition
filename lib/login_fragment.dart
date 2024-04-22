@@ -1,3 +1,9 @@
+//This fragment is very rudimentary right now, was not a top focus, eventually will be used to call from the database if the username and password are valid
+//and then import all the data of the registered plugs to the user from the database
+
+//As of now, hardcoded to allow in an account with the username User and password Pass
+
+import 'package:flut_test/getting_started_fragment.dart';
 import 'package:flutter/material.dart';
 import 'forgot_pw_fragment.dart';
 import 'new_user_fragment.dart';
@@ -54,7 +60,7 @@ class LoginFragment extends StatelessWidget {
 
                   // Check correctness of username (change correctUsername and pw to access api later)
                   if (enteredUsername == correctUsername && enteredPassword == correctPassword) {
-                    // push to plughub if pass
+                    // push to plug hub if pass
                     Navigator.push(
                       context,
                       MaterialPageRoute(builder: (context) => const PlugHubFragment()),
@@ -88,7 +94,7 @@ class LoginFragment extends StatelessWidget {
                       style: TextStyle(color: Colors.white),
                     ),
                   ),
-                  const SizedBox(width: 20),
+                  const SizedBox(width: 11),
                   TextButton(
                     onPressed: () {
                       // Push to ForgotPW if clicked
@@ -99,6 +105,20 @@ class LoginFragment extends StatelessWidget {
                     },
                     child: const Text(
                       'Forgot Password?',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  TextButton(
+                    onPressed: () {
+                      // Push to ForgotPW if clicked
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => const GettingStartedFragment()),
+                      );
+                    },
+                    child: const Text(
+                      'Getting Started?',
                       style: TextStyle(color: Colors.white),
                     ),
                   ),

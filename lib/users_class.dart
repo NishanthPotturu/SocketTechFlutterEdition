@@ -1,4 +1,4 @@
-//Class that handles users
+//Class that handles users, intended to generate a user after using the "new user" button on login page
 class User {
   String username;
   bool isAdmin;

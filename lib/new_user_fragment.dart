@@ -1,4 +1,7 @@
 //register new users
+//This fragment is very rudimentary right now, was not a top focus, eventually will be used to call from an API if the username is a valid email address
+//Will then add to the database and pull from the database to validate username and password
+
 import 'package:flutter/material.dart';
 
 class NewUserFragment extends StatefulWidget {

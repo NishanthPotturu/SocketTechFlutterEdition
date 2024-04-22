@@ -1,3 +1,6 @@
+//Container for the plug objects, when the database sends us the information of a plug, this plug object is populated with information and then
+//sent to the plughub fragment to populate the plughub
+
 import 'package:flutter/material.dart';
 
 class PlugContainer extends StatelessWidget {

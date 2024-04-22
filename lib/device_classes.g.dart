@@ -1,3 +1,4 @@
+//This code is generated, used to json the plugs to send and receive
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'device_classes.dart';
