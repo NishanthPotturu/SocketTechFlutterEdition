@@ -8,6 +8,7 @@ Date: 3/25/2024
 Name: Nishanth Potturu
 */
 
+//Main File, selects login fragment as the home page
 import 'package:flutter/material.dart';
 import 'login_fragment.dart';
 

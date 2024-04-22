@@ -1,3 +1,4 @@
+//This was intended to be the page to display the users, we had issues with the database and were unable to continue with this but we will in the future
 import 'package:flutter/material.dart';
 
 class UserPageFragment extends StatelessWidget {
